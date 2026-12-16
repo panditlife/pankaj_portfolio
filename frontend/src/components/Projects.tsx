@@ -1,6 +1,24 @@
+import { useState } from 'react'
 import ProjectCard from './ProjectCard'
+import { projects } from '../data/projects'
 
 function Projects() {
+
+    const [category, setCategory] = useState("All")
+
+    const categories = [
+        "All",
+        "Machine Learning",
+        "Generative AI",
+        "Data Engineering"
+    ]
+
+    const filteredProjects = category === "All"
+        ? projects
+        : projects.filter(
+            project => project.category === category
+        )
+
     return (
         <section id="projects" className="px-8 md:px-24 py-16">
 
@@ -8,29 +26,37 @@ function Projects() {
                 Featured Projects
             </h2>
 
+            <div className="flex flex-wrap gap-3 mb-8">
+
+                {categories.map((item) => (
+                    <button
+                        key={item}
+                        onClick={() => setCategory(item)}
+                        className={`px-4 py-2 rounded-lg transition
+                            ${category === item
+                                ? "bg-cyan-400 text-slate-950"
+                                : "bg-slate-800 text-slate-300"
+                            }`}
+                    >
+                        {item}
+                    </button>
+                ))}
+
+            </div>
+
             <div className="grid grid-cols-1
                             md:grid-cols-2
                             lg:grid-cols-3 gap-6">
 
-                <ProjectCard
-                    title="Real Estate Intelligence Engine"
-                    description="Data-driven real estate market analysis."
-                    technology="Python · FastAPI · PostgreSQL · ML"
-                />
-
-                <ProjectCard
-                    title="Jugnu"
-                    description="AI-powered student mentorship platform."
-                    technology="React · FastAPI · RAG"
-                />
-
-                <ProjectCard
-                    title="Production RAG System"
-                    description="An experimental document intelligence system."
-                    technology="Python · LLM · Vector Database"
-                />
+                {filteredProjects.map((project) => (
+                    <ProjectCard
+                        key={project.id}
+                        project={project}
+                    />
+                ))}
 
             </div>
+
         </section>
     )
 }

@@ -1,31 +1,40 @@
-type ProjectProps = {
-    title: string
-    description: string
-    technology: string
-}
+import type { Project } from '../types/project'
 
-function ProjectCard({
-    title,
-    description,
-    technology
-}: ProjectProps) {
+function ProjectCard({ project }: { project: Project }) {
     return (
         <article className="bg-slate-900 border
-                            border-slate-800 rounded-xl
-                            p-6 hover:border-cyan-400
-                            transition">
+                            border-slate-800 rounded-xl p-6
+                            hover:border-cyan-400 transition">
+
+            <div className="flex justify-between gap-3 mb-4">
+                <span className="text-cyan-400 text-xs">
+                    {project.category}
+                </span>
+
+                <span className="text-slate-400 text-xs">
+                    {project.status}
+                </span>
+            </div>
 
             <h3 className="text-xl font-bold mb-3">
-                {title}
+                {project.title}
             </h3>
 
-            <p className="text-slate-400 mb-4">
-                {description}
+            <p className="text-slate-400 mb-5">
+                {project.description}
             </p>
 
-            <p className="text-cyan-400 text-sm">
-                {technology}
-            </p>
+            <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                    <span
+                        key={tech}
+                        className="bg-slate-800 px-3
+                                   py-1 rounded-full text-xs"
+                    >
+                        {tech}
+                    </span>
+                ))}
+            </div>
 
         </article>
     )
