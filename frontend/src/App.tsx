@@ -14,6 +14,8 @@ import NotFound from './pages/NotFound'
 
 import './App.css'
 import Footer from './components/Footer'
+import ArticleDetails from './pages/ArticleDetails'
+import LinearRegression from './experiments/linear-regression/LinearRegression'
 
 function App() {
     return (
@@ -47,6 +49,14 @@ function App() {
 
                     <Route path="*" element={<NotFound />} />
 
+                    <Route
+                          path="/blog/:slug"
+                            element={<ArticleDetails />}
+                    />
+                    <Route
+                          path="/lab/linear-regression"
+                          element={<LinearRegression />}
+                    />
                 </Routes>
             </main>
             <>
