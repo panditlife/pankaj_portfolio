@@ -1,31 +1,47 @@
+import { NavLink } from 'react-router'
+
 function Navbar() {
+
+    const links = [
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+        { name: "Projects", path: "/projects" },
+        { name: "Blog", path: "/blog" },
+        { name: "Lab", path: "/lab" },
+        { name: "Resume", path: "/resume" },
+        { name: "Contact", path: "/contact" }
+    ]
+
     return (
         <nav className="flex flex-wrap items-center
                         justify-between px-8 py-6
-                        border-b border-slate-800">
+                        border-b border-slate-800 gap-6">
 
-            <h2 className="text-2xl font-bold text-cyan-400">
+            <NavLink
+                to="/"
+                className="text-2xl font-bold text-cyan-400"
+            >
                 PP.
-            </h2>
+            </NavLink>
 
-            <div className="flex flex-wrap gap-6 text-slate-300">
-                <a href="#home" className="hover:text-cyan-400">
-                    Home
-                </a>
-                <a href="#about" className="hover:text-cyan-400">
-                    About
-                </a>
-                <a href="#projects" className="hover:text-cyan-400">
-                    Projects
-                </a>
-                <a href="#blog" className="hover:text-cyan-400">
-                    Blog
-                </a>
-                <a href="#lab" className="hover:text-cyan-400">
-                    Lab
-                </a>
+            <div className="flex flex-wrap gap-6">
+
+                {links.map(link => (
+                    <NavLink
+                        key={link.path}
+                        to={link.path}
+                        end={link.path === "/"}
+                        className={({ isActive }) =>
+                            isActive
+                                ? "text-cyan-400 font-semibold"
+                                : "text-slate-400 hover:text-white"
+                        }
+                    >
+                        {link.name}
+                    </NavLink>
+                ))}
+
             </div>
-
         </nav>
     )
 }

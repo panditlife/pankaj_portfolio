@@ -1,4 +1,5 @@
 import type { Project } from '../types/project'
+import { Link } from 'react-router'
 
 function ProjectCard({ project }: { project: Project }) {
     return (
@@ -35,6 +36,14 @@ function ProjectCard({ project }: { project: Project }) {
                     </span>
                 ))}
             </div>
+            
+            <Link
+                to={`/projects/${project.id}`}
+                className="inline-block mt-6 text-cyan-400
+                    hover:text-cyan-300"
+            >
+                View Project →
+            </Link>
 
         </article>
     )

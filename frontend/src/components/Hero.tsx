@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 function Hero() {
     return (
         <section
@@ -22,14 +24,13 @@ function Hero() {
             </p>
 
             <div className="flex gap-4 flex-wrap">
-                <a
-                    href="#projects"
+                <Link
+                    to="/projects"
                     className="bg-cyan-400 text-slate-950
-                               px-6 py-3 rounded-lg font-semibold
-                               hover:bg-cyan-300 transition"
+                        px-6 py-3 rounded-lg font-semibold"
                 >
                     Explore Projects
-                </a>
+                </Link>
 
                 <a
                     href="#about"
