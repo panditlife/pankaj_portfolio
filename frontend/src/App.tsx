@@ -1,14 +1,14 @@
 import './App.css'
 import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
 
 function App() {
     return (
         <div>
             <Navbar />
-
-            <h1>Pankaj Pandit</h1>
-            <h2>AI/ML Engineer</h2>
-            <p>I build intelligent systems.</p>
+            <Hero />
+            <Projects />
         </div>
     )
 }
