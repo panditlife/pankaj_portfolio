@@ -12,9 +12,7 @@ function Hero() {
             </p>
 
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Building intelligent systems
-                <br />
-                for real-world problems.
+                Building intelligent systems for a better tomorrow.
             </h1>
 
             <p className="text-slate-400 text-lg max-w-2xl mb-8">
@@ -32,14 +30,13 @@ function Hero() {
                     Explore Projects
                 </Link>
 
-                <a
-                    href="#about"
+                <Link
+                    to="/about"
                     className="border border-slate-600
-                               px-6 py-3 rounded-lg
-                               hover:bg-slate-800 transition"
+                        px-6 py-3 rounded-lg"
                 >
                     About Me
-                </a>
+                </Link>
             </div>
         </section>
     )

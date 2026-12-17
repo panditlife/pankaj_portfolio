@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "frontend",
+	"name": "pankaj-portfolio",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-10",
 	"assets": {
